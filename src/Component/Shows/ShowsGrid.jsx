@@ -1,35 +1,33 @@
 import ShowCard from './ShowCard';
-import { useReducer, useEffect } from 'react';
+// import { useReducer, useEffect } from 'react';
 
-const usePersistedReducer = (reducer, initialState, localStorageKey) => {
-  const [state, dispatch] = useReducer(reducer, initialState, initial => {
-    const persistValue = localStorage.getItem(localStorageKey);
-    return persistValue ? JSON.parse(persistValue) : initial;
-  });
-  useEffect(() => {
-    localStorage.setItem(localStorageKey, JSON.stringify(state));
-  }, [state, localStorageKey]);
+import { useStarredShows } from '../../lib/useStaredShows';
 
-  return [state, dispatch];
-};
+// const usePersistedReducer = (reducer, initialState, localStorageKey) => {
+//   const [state, dispatch] = useReducer(reducer, initialState, initial => {
+//     const persistValue = localStorage.getItem(localStorageKey);
+//     return persistValue ? JSON.parse(persistValue) : initial;
+//   });
+//   useEffect(() => {
+//     localStorage.setItem(localStorageKey, JSON.stringify(state));
+//   }, [state, localStorageKey]);
 
-const starredShowsReducer = (currentStarred, action) => {
-  switch (action.type) {
-    case 'START':
-      return currentStarred.concat(action.showId);
-    case 'UNSTAR':
-      return currentStarred.filter(showId => showId !== action.showId);
-    default:
-      return currentStarred;
-  }
-};
+//   return [state, dispatch];
+// };
+
+// const starredShowsReducer = (currentStarred, action) => {
+//   switch (action.type) {
+//     case 'START':
+//       return currentStarred.concat(action.showId);
+//     case 'UNSTAR':
+//       return currentStarred.filter(showId => showId !== action.showId);
+//     default:
+//       return currentStarred;
+//   }
+// };
+
 const ShowsGrid = ({ shows }) => {
-  const [starredShows, dispatchStarred] = usePersistedReducer(
-    starredShowsReducer,
-    [],
-    'StarredShows'
-  );
-  console.log({ starredShows });
+  const [starredShows, dispatchStarred] = useStarredShows();
   const onStarClickMe = showId => {
     const isStarred = starredShows.includes(showId);
 
@@ -49,6 +47,7 @@ const ShowsGrid = ({ shows }) => {
           summary={data.show.summary}
           image={data.show.image ? data.show.image.medium : '/noImage.png'}
           onStarClickMe={onStarClickMe}
+          isStarred={starredShows.includes(data.show.id)}
         />
       ))}
     </div>

@@ -1,4 +1,4 @@
-const ShowCard = ({ name, image, id, summary, onStarClickMe }) => {
+const ShowCard = ({ name, image, id, summary, onStarClickMe, isStarred }) => {
   const summaryStripped = summary
     ? summary
         .split(' ')
@@ -19,7 +19,7 @@ const ShowCard = ({ name, image, id, summary, onStarClickMe }) => {
           Read More
         </a>
         <button type="button" onClick={() => onStarClickMe(id)}>
-          Star me
+          {isStarred ? 'Unstar Me' : 'Star Me'}
         </button>
       </div>
     </div>
