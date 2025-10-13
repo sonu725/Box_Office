@@ -1,30 +1,8 @@
 import ShowCard from './ShowCard';
+import { FlexGrid } from '../Common/FlexGrid';
 // import { useReducer, useEffect } from 'react';
 
 import { useStarredShows } from '../../lib/useStaredShows';
-
-// const usePersistedReducer = (reducer, initialState, localStorageKey) => {
-//   const [state, dispatch] = useReducer(reducer, initialState, initial => {
-//     const persistValue = localStorage.getItem(localStorageKey);
-//     return persistValue ? JSON.parse(persistValue) : initial;
-//   });
-//   useEffect(() => {
-//     localStorage.setItem(localStorageKey, JSON.stringify(state));
-//   }, [state, localStorageKey]);
-
-//   return [state, dispatch];
-// };
-
-// const starredShowsReducer = (currentStarred, action) => {
-//   switch (action.type) {
-//     case 'START':
-//       return currentStarred.concat(action.showId);
-//     case 'UNSTAR':
-//       return currentStarred.filter(showId => showId !== action.showId);
-//     default:
-//       return currentStarred;
-//   }
-// };
 
 const ShowsGrid = ({ shows }) => {
   const [starredShows, dispatchStarred] = useStarredShows();
@@ -38,7 +16,7 @@ const ShowsGrid = ({ shows }) => {
     }
   };
   return (
-    <div>
+    <FlexGrid>
       {shows.map(data => (
         <ShowCard
           key={data.show.id}
@@ -50,7 +28,7 @@ const ShowsGrid = ({ shows }) => {
           isStarred={starredShows.includes(data.show.id)}
         />
       ))}
-    </div>
+    </FlexGrid>
   );
 };
 

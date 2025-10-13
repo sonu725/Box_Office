@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useStarredShows } from '../lib/useStaredShows';
 import { getShowByIds } from '../API/tvMaza';
 import ShowsGrid from '../Component/Shows/ShowsGrid';
-
+import { TextCenter } from '../Component/Common/TextCenter';
 const Stared = () => {
   const [starredShowsId] = useStarredShows();
 
@@ -17,15 +17,17 @@ const Stared = () => {
 
   console.log({ starredShows });
   if (starredShows?.length === 0) {
-    return <div>No Starred Shows</div>;
+    return <TextCenter>No Starred Shows</TextCenter>;
   }
   if (starredShows?.length > 0) {
     return <ShowsGrid shows={starredShows} />;
   }
   if (starredShowsError) {
-    return <div>Error Occurred.. {starredShowsError.message}</div>;
+    return (
+      <TextCenter>Error Occurred.. {starredShowsError.message}</TextCenter>
+    );
   }
-  return <div>Starred Shows are loading........ </div>;
+  return <TextCenter>Starred Shows are loading........ </TextCenter>;
 };
 
 export default Stared;

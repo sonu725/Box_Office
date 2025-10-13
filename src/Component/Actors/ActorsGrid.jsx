@@ -1,7 +1,8 @@
+import { FlexGrid } from '../Common/FlexGrid';
 import ShowActors from './ShowActors';
 const actorsGrid = ({ actors }) => {
   return (
-    <div>
+    <FlexGrid>
       {actors.map(data => (
         <ShowActors
           key={data.person.id}
@@ -13,7 +14,7 @@ const actorsGrid = ({ actors }) => {
           image={data.person.image ? data.person.image.medium : '/noImage.png'}
         />
       ))}
-    </div>
+    </FlexGrid>
   );
 };
 
