@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { SearchCard, SearchImgWrapper } from '../Common/SearchCard';
 import { StarIcon } from '../Common/StarIcon';
+
 const ShowCard = ({ name, image, id, summary, onStarClickMe, isStarred }) => {
   const summaryStripped = summary
     ? summary
@@ -21,7 +22,11 @@ const ShowCard = ({ name, image, id, summary, onStarClickMe, isStarred }) => {
         <a href={`/show/${id}`} target="_blank" rel="noreferrer">
           Read More
         </a>
-        <StarBtn type="button" onClick={() => onStarClickMe(id)}>
+        <StarBtn
+          type="button"
+          onClick={() => onStarClickMe(id)}
+          className={isStarred && 'animate'}
+        >
           <StarIcon active={isStarred} />
           {/* {isStarred ? 'Unstar Me' : 'Star Me'} */}
         </StarBtn>
@@ -58,5 +63,21 @@ const StarBtn = styled.button`
   align-items: center;
   &:hover {
     cursor: pointer;
+  }
+  &.animate {
+    ${StarIcon} {
+      animation: increase 0.75s ease-in forwards;
+      @keyframes increase {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(3) rotate(45deg);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    }
   }
 `;

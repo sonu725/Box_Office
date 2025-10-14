@@ -10,9 +10,9 @@ const ShowsGrid = ({ shows }) => {
     const isStarred = starredShows.includes(showId);
 
     if (isStarred) {
-      dispatchStarred({ type: 'UNSTART', showId });
+      dispatchStarred({ type: 'UNSTAR', showId });
     } else {
-      dispatchStarred({ type: 'START', showId });
+      dispatchStarred({ type: 'STAR', showId });
     }
   };
   return (

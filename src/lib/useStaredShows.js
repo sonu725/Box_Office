@@ -14,7 +14,7 @@ const usePersistedReducer = (reducer, initialState, localStorageKey) => {
 
 const starredShowsReducer = (currentStarred, action) => {
   switch (action.type) {
-    case 'START':
+    case 'STAR':
       return currentStarred.concat(action.showId);
     case 'UNSTAR':
       return currentStarred.filter(showId => showId !== action.showId);
